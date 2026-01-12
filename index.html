@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Flora<span class="dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-cart"></i>
+                <i class="far fa-user"></i>
+            </div>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <span class="subtitle">Fresh Flowers</span>
+                <h1>Making Moments <br> <span class="highlight">Beautiful</span></h1>
+                <p>Explore our wide selection of freshly picked flowers for every occasion. Let nature speak for you.</p>
+                <a href="#" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="hero-visual">
+                <div class="slider-container" id="hero-slider">
+                    <!-- Images/Frames will be injected here by JS -->
+                    <div class="slide active-slide" id="slide-1">
+                        <!-- Placeholder for blooming animation/image -->
+                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Flower 1" class="hero-img">
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories / Occasions -->
+    <section class="categories section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Shop By Occasion</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="category-grid">
+                <div class="category-item">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Birthday">
+                    </div>
+                    <h3>Birthday</h3>
+                </div>
+                <div class="category-item">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Wedding">
+                    </div>
+                    <h3>Wedding</h3>
+                </div>
+                <div class="category-item">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1470506028280-a011fb34b6f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Anniversary">
+                    </div>
+                    <h3>Anniversary</h3>
+                </div>
+                <div class="category-item">
+                    <div class="cat-img">
+                        <img src="https://images.unsplash.com/photo-1558239023-38e9da39d09c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Love">
+                    </div>
+                    <h3>Love</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding bg-light">
+        <div class="container about-container">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Florist">
+            </div>
+            <div class="about-text">
+                <span class="subtitle">About Us</span>
+                <h2>We Provide the Best <br> Floral Arrangements</h2>
+                <p>Our passion for flowers drives us to create stunning arrangements that capture the essence of every emotion. From local gardens to your doorstep.</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Freshness Guaranteed</li>
+                    <li><i class="fas fa-check-circle"></i> Fast Delivery</li>
+                    <li><i class="fas fa-check-circle"></i> Unique Designs</li>
+                </ul>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Featured Blooms</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rose Bouquet">
+                        <div class="product-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Royal Roses</h3>
+                        <p class="price">$45.00</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0fee?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Tulips">
+                        <div class="product-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Spring Tulips</h3>
+                        <p class="price">$35.00</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sunflowers">
+                        <div class="product-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Golden Sunflowers</h3>
+                        <p class="price">$28.00</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1533616688419-075a85d99645?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mixed Bouquet">
+                        <div class="product-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Garden Mix</h3>
+                        <p class="price">$50.00</p>
+                        <button class="btn btn-outline">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features section-padding bg-light">
+        <div class="container feature-grid">
+            <div class="feature-box">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Free Delivery</h3>
+                <p>On all orders over $100</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-gift"></i>
+                <h3>Fresh Flowers</h3>
+                <p>Direct from the garden</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>We are here to help</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Secure Payment</h3>
+                <p>100% secure payment</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>Flora.</h3>
+                <p>Bringing nature's beauty to your doorstep. We specialize in exotic and local flowers.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Flower Street, NY</li>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@flora.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2024 Flora. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
