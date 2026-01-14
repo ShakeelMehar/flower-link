@@ -3133,3 +3133,99 @@ h6,
         display: none; /* Hide vertical label on mobile as it breaks layout */
     }
 }
+/* ... (Previous Content) ... */
+
+/* ===== SHOP PAGE STYLES ===== */
+.shop-header {
+    background: linear-gradient(135deg, #fffcf5 0%, #fff4e0 100%);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.shop-sidebar {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.filter-title {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.filter-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* Custom Checkbox */
+.custom-checkbox .form-check-input {
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin-top: 0.15em;
+    cursor: pointer;
+}
+
+.custom-checkbox .form-check-input:checked {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.custom-checkbox .form-check-label {
+    margin-left: 8px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.custom-checkbox .form-check-input:checked + .form-check-label {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* Range Slider */
+.form-range {
+    height: 6px;
+    background-color: #eee;
+    border-radius: 10px;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--secondary-color);
+    border: 2px solid var(--primary-color);
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Shop Toolbar */
+.shop-toolbar {
+    font-size: 0.9rem;
+}
+
+#productCount {
+    color: var(--secondary-color);
+}
+
+/* Responsive Sidebar */
+@media (max-width: 991px) {
+    .shop-sidebar {
+        margin-bottom: 30px;
+        position: static !important; /* Remove sticky on mobile */
+    }
+}
