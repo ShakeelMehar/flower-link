@@ -1,22 +1,147 @@
-// ===== FLOWER LINK - JavaScript =====
+// ===== FLOWER LINK - Modern Editorial Redesign (GSAP) =====
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Register GSAP Plugins
+    gsap.registerPlugin(ScrollTrigger);
+
     // Initialize all components
     initNavbarScroll();
     initBackToTop();
     initSmoothScroll();
-    initAnimations();
+
+    // Modern GSAP Animations
+    initHeroAnimations();
+    initScrollReveal();
+    initMagneticButtons();
+
+    // Legacy Functionality
+    initProductQuickView();
+    initNewsletter();
 });
 
-// ===== Navbar Scroll Effect =====
-function initNavbarScroll() {
-    const navbar = document.querySelector('.main-nav');
+// ===== 1. Hero Animations (Z-Axis) =====
+function initHeroAnimations() {
+    const timeline = gsap.timeline();
+
+    // 1. Fade in Background Title
+    timeline.from(".z-hero-bg-title", {
+        opacity: 0,
+        scale: 0.8,
+        duration: 1.5,
+        ease: "power3.out"
+    });
+
+    // 2. Float Up Bouquet (Asset)
+    timeline.from(".z-hero-bouquet", {
+        y: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: "power2.out"
+    }, "-=1.0"); // Overlap with title
+
+    // 3. Stagger in Floating Cards
+    timeline.from(".z-floating-card", {
+        y: 30,
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.7)"
+    }, "-=0.5");
+
+    // 4. Draw SVG Lines (Connector)
+    // Note: Simple fade for now, drawSVG requires paid plugin usually
+    timeline.from(".z-hero-connector", {
+        opacity: 0,
+        duration: 1,
+        ease: "power2.in"
+    }, "-=0.5");
+
+    // Parallax Effect on Scroll for Background Title
+    gsap.to(".z-hero-bg-title", {
+        scrollTrigger: {
+            trigger: ".z-hero-section",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+        },
+        y: 100, // Move down slower than scroll
+        opacity: 0
+    });
+}
+
+// ===== 2. Scroll Reveal (Staggered Fade) =====
+function initScrollReveal() {
+    // Categories (Bento)
+    ScrollTrigger.batch(".arch-card", {
+        start: "top 85%",
+        onEnter: batch => gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            stagger: 0.15,
+            duration: 0.8,
+            ease: "power3.out",
+            overwrite: true
+        })
+    });
+
+    // Products
+    ScrollTrigger.batch(".product-card", {
+        start: "top 85%",
+        onEnter: batch => gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            stagger: 0.1,
+            duration: 0.8,
+            ease: "power3.out",
+            overwrite: true
+        })
+    });
     
+    // Set initial state for batch elements to invisible
+    gsap.set(".arch-card, .product-card", { opacity: 0, y: 50 });
+}
+
+// ===== 3. Magnetic Hover Effect =====
+function initMagneticButtons() {
+    const buttons = document.querySelectorAll('.magnetic-btn');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            // Pull button towards cursor
+            gsap.to(btn, {
+                duration: 0.3,
+                x: x * 0.3, // Magnetic strength
+                y: y * 0.3,
+                ease: "power2.out"
+            });
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            gsap.to(btn, {
+                duration: 0.5,
+                x: 0,
+                y: 0,
+                ease: "elastic.out(1, 0.3)"
+            });
+        });
+    });
+}
+
+// ===== Standard Navbar Scroll Effect =====
+function initNavbarScroll() {
+    const navbar = document.querySelector('.main-nav') || document.querySelector('.navbar-new');
+    if (!navbar) return;
+
     window.addEventListener('scroll', function() {
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
+        if (window.scrollY > 50) {
+            navbar.classList.add('shadow-sm');
         } else {
-            navbar.classList.remove('scrolled');
+            navbar.classList.remove('shadow-sm');
         }
     });
 }
@@ -46,7 +171,7 @@ function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-            if (href !== '#') {
+            if (href !== '#' && href.startsWith('#')) {
                 e.preventDefault();
                 const target = document.querySelector(href);
                 if (target) {
@@ -60,92 +185,51 @@ function initSmoothScroll() {
     });
 }
 
-// ===== Scroll Animations =====
-function initAnimations() {
-    const animatedElements = document.querySelectorAll('.product-card, .category-card, .feature-card, .occasion-content');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+// ===== Product Quick View / Interactivity =====
+function initProductQuickView() {
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const icon = this.querySelector('i');
+
+            if (icon && icon.classList.contains('bi-heart')) {
+                icon.classList.toggle('bi-heart-fill');
+                icon.classList.toggle('bi-heart');
+
+                // Color change animation
+                if (icon.classList.contains('bi-heart-fill')) {
+                    gsap.to(this, { color: '#e53935', scale: 1.1, duration: 0.2, yoyo: true, repeat: 1 });
+                } else {
+                    gsap.to(this, { color: '', scale: 1, duration: 0.2 });
+                }
             }
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
-    
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
     });
 }
-
-// ===== Product Quick View (Placeholder) =====
-document.querySelectorAll('.action-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        const icon = this.querySelector('i');
-        
-        if (icon.classList.contains('bi-heart')) {
-            icon.classList.toggle('bi-heart-fill');
-            this.style.background = icon.classList.contains('bi-heart-fill') ? '#e74c3c' : '#fff';
-            this.style.color = icon.classList.contains('bi-heart-fill') ? '#fff' : '#333';
-        }
-        
-        if (icon.classList.contains('bi-cart-plus')) {
-            // Add to cart animation
-            this.innerHTML = '<i class="bi bi-check"></i>';
-            this.style.background = '#27ae60';
-            this.style.color = '#fff';
-            
-            setTimeout(() => {
-                this.innerHTML = '<i class="bi bi-cart-plus"></i>';
-                this.style.background = '#fff';
-                this.style.color = '#333';
-            }, 1500);
-        }
-    });
-});
 
 // ===== Newsletter Form =====
-const newsletterForm = document.querySelector('.newsletter-form');
-if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const input = this.querySelector('input[type="email"]');
-        const btn = this.querySelector('button');
-        
-        if (input.value) {
-            btn.innerHTML = 'Subscribed! <i class="bi bi-check"></i>';
-            btn.disabled = true;
-            input.disabled = true;
+function initNewsletter() {
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = this.querySelector('input[type="email"]');
+            const btn = this.querySelector('button');
             
-            setTimeout(() => {
-                input.value = '';
-                input.disabled = false;
-                btn.disabled = false;
-                btn.innerHTML = 'Subscribe <i class="bi bi-send"></i>';
-            }, 3000);
-        }
-    });
-}
+            if (input.value) {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = 'Subscribed! <i class="bi bi-check"></i>';
+                btn.disabled = true;
 
-// ===== Carousel Auto-pause on Hover =====
-const heroCarousel = document.getElementById('heroCarousel');
-if (heroCarousel) {
-    heroCarousel.addEventListener('mouseenter', function() {
-        const carousel = bootstrap.Carousel.getInstance(heroCarousel);
-        if (carousel) carousel.pause();
-    });
-    
-    heroCarousel.addEventListener('mouseleave', function() {
-        const carousel = bootstrap.Carousel.getInstance(heroCarousel);
-        if (carousel) carousel.cycle();
-    });
-}
+                gsap.fromTo(btn, { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 });
 
-console.log('🌸 Flower Link - Website Loaded Successfully!');
+                setTimeout(() => {
+                    input.value = '';
+                    input.disabled = false;
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                }, 3000);
+            }
+        });
+    }
+}
