@@ -525,8 +525,10 @@
                         Choose the perfect flowers for every occasion
                     </p>
                 </div>
-                <div class="row g-4">
-                    <div class="col-lg-3 col-md-6">
+
+                <!-- Hidden Source for Carousel -->
+                <div id="categories-source" class="d-none">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <a href="#" class="category-card">
                             <div class="category-image">
                                 <img
@@ -539,7 +541,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <a href="#" class="category-card">
                             <div class="category-image">
                                 <img
@@ -552,7 +554,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <a href="#" class="category-card">
                             <div class="category-image">
                                 <img
@@ -565,7 +567,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <a href="#" class="category-card">
                             <div class="category-image">
                                 <img
@@ -578,6 +580,74 @@
                             </div>
                         </a>
                     </div>
+                    <!-- Duplicated Items for Slider Effect -->
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img
+                                    src="images/category_birthday_1768235120912.png"
+                                    alt="Birthday Flowers" />
+                            </div>
+                            <div class="category-overlay">
+                                <h4>Birthday</h4>
+                                <span>25+ Products</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img
+                                    src="images/category_wedding_1768235135743.png"
+                                    alt="Wedding Flowers" />
+                            </div>
+                            <div class="category-overlay">
+                                <h4>Wedding</h4>
+                                <span>40+ Products</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img
+                                    src="images/category_anniversary_1768235160570.png"
+                                    alt="Anniversary Flowers" />
+                            </div>
+                            <div class="category-overlay">
+                                <h4>Anniversary</h4>
+                                <span>30+ Products</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <a href="#" class="category-card">
+                            <div class="category-image">
+                                <img
+                                    src="images/category_sympathy_1768235177471.png"
+                                    alt="Sympathy Flowers" />
+                            </div>
+                            <div class="category-overlay">
+                                <h4>Sympathy</h4>
+                                <span>15+ Products</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carousel Container -->
+                <div id="categoryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                    <div class="carousel-inner">
+                        <!-- JS will populate this -->
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#categoryCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#categoryCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -595,8 +665,9 @@
                         >See All Collections <i class="bi bi-arrow-right"></i
                     ></a>
                 </div>
-                <div class="row g-4">
-                    <div class="col-lg-3 col-md-6">
+                <!-- Hidden Source for Carousel -->
+                <div id="featured-products-source" class="d-none">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-badge">Best Seller</div>
                             <div class="product-image">
@@ -632,7 +703,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-badge new">New</div>
                             <div class="product-image">
@@ -668,7 +739,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-image">
                                 <a href="product-detail.html">
@@ -703,7 +774,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-badge sale">-20%</div>
                             <div class="product-image">
@@ -741,6 +812,167 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Duplicated Items for Slider -->
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-badge">Best Seller</div>
+                            <div class="product-image">
+                                <a href="product-detail.html">
+                                    <img
+                                        src="images/hero_bouquet_1_1768235008219.png"
+                                        class="img-default"
+                                        alt="Enchanted Rose Bouquet" />
+                                    <img
+                                        src="images/hero_bouquet_2_1768235027496.png"
+                                        class="img-hover"
+                                        alt="Enchanted Rose Bouquet Hover" />
+                                </a>
+                                <div class="product-actions">
+                                    <button class="action-btn">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="bi bi-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Bouquets</span>
+                                <h5 class="product-name">
+                                    <a
+                                        href="product-detail.html"
+                                        class="text-decoration-none text-dark"
+                                        >Enchanted Rose Bouquet</a
+                                    >
+                                </h5>
+                                <p class="product-price">BD 79.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-badge new">New</div>
+                            <div class="product-image">
+                                <a href="product-detail.html">
+                                    <img
+                                        src="images/product_roses_1768235062212.png"
+                                        class="img-default"
+                                        alt="Valentine Red Roses" />
+                                    <img
+                                        src="images/hero_roses.png"
+                                        class="img-hover"
+                                        alt="Valentine Red Roses Hover" />
+                                </a>
+                                <div class="product-actions">
+                                    <button class="action-btn">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="bi bi-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Roses</span>
+                                <h5 class="product-name">
+                                    <a
+                                        href="product-detail.html"
+                                        class="text-decoration-none text-dark"
+                                        >Valentine Red Roses</a
+                                    >
+                                </h5>
+                                <p class="product-price">BD 89.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-image">
+                                <a href="product-detail.html">
+                                    <img
+                                        src="images/product_lilies_1768235077788.png"
+                                        class="img-default"
+                                        alt="White Lily Elegance" />
+                                    <img
+                                        src="images/hero_lilies.png"
+                                        class="img-hover"
+                                        alt="White Lily Elegance Hover" />
+                                </a>
+                                <div class="product-actions">
+                                    <button class="action-btn">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="bi bi-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Lilies</span>
+                                <h5 class="product-name">
+                                    <a
+                                        href="product-detail.html"
+                                        class="text-decoration-none text-dark"
+                                        >White Lily Elegance</a
+                                    >
+                                </h5>
+                                <p class="product-price">BD 59.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-badge sale">-20%</div>
+                            <div class="product-image">
+                                <a href="product-detail.html">
+                                    <img
+                                        src="images/product_tulips_1768235093424.png"
+                                        class="img-default"
+                                        alt="Spring Tulip Mix" />
+                                    <img
+                                        src="images/product_mixed_1768235208600.png"
+                                        class="img-hover"
+                                        alt="Spring Tulip Mix Hover" />
+                                </a>
+                                <div class="product-actions">
+                                    <button class="action-btn">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="bi bi-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Tulips</span>
+                                <h5 class="product-name">
+                                    <a
+                                        href="product-detail.html"
+                                        class="text-decoration-none text-dark"
+                                        >Spring Tulip Mix</a
+                                    >
+                                </h5>
+                                <p class="product-price">
+                                    <span class="old-price">BD 49.99</span> BD 39.99
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Container -->
+                <div id="featuredProductCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                    <div class="carousel-inner">
+                        <!-- JS will populate this -->
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#featuredProductCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#featuredProductCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1031,7 +1263,7 @@
                     </p>
                 </div>
                 <div class="row g-4">
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-image">
                                 <img
@@ -1064,7 +1296,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-image">
                                 <img
@@ -1097,7 +1329,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-image">
                                 <img
@@ -1130,7 +1362,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product-card">
                             <div class="product-image">
                                 <img
@@ -1181,55 +1413,161 @@
                         @flowerlink • Share your moments with #FlowerLinkMoments
                     </p>
                 </div>
-                <div class="instagram-grid">
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/instagram_1_1768235240838.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
+                <!-- Hidden Source -->
+                <div id="instagram-source" class="d-none">
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <div class="instagram-item">
+                             <a href="#">
+                                <img
+                                    src="images/instagram_1_1768235240838.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
                         </div>
-                    </a>
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/hero_bouquet_1_1768235008219.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/hero_bouquet_1_1768235008219.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_roses_1768235062212.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/category_wedding_1768235135743.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_mixed_1768235208600.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_orchid_1768235192689.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <!-- Duplicated for Loop -->
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <div class="instagram-item">
+                             <a href="#">
+                                <img
+                                    src="images/instagram_1_1768235240838.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
                         </div>
-                    </a>
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/product_roses_1768235062212.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/category_wedding_1768235135743.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/product_mixed_1768235208600.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
-                        </div>
-                    </a>
-                    <a href="#" class="instagram-item">
-                        <img
-                            src="images/product_orchid_1768235192689.png"
-                            alt="Instagram Post" />
-                        <div class="instagram-overlay">
-                            <i class="bi bi-instagram"></i>
-                        </div>
-                    </a>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/hero_bouquet_1_1768235008219.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_roses_1768235062212.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/category_wedding_1768235135743.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_mixed_1768235208600.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                    <div class="col-6 col-sm-4 col-lg-2">
+                         <div class="instagram-item">
+                            <a href="#">
+                                <img
+                                    src="images/product_orchid_1768235192689.png"
+                                    alt="Instagram Post" />
+                                <div class="instagram-overlay">
+                                    <i class="bi bi-instagram"></i>
+                                </div>
+                            </a>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Target -->
+                <div id="instagramCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+                    <div class="carousel-inner">
+                        <!-- JS populated -->
+                    </div>
+                    <!-- No controls for Instagram, just auto slide usually, or small indicators -->
                 </div>
             </div>
         </section>
