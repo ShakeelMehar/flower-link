@@ -1373,3 +1373,55 @@ img {
     font-weight: 500;
     color: rgba(255, 255, 255, 0.5);
 }
+
+/* ===== CAROUSEL CONTROLS (Scoped to Product/Category Sliders) ===== */
+.categories-section .carousel-control-prev,
+.categories-section .carousel-control-next,
+.featured-products .carousel-control-prev,
+.featured-products .carousel-control-next {
+    width: 5%;
+    opacity: 0.8;
+}
+
+.categories-section .carousel-control-prev-icon,
+.categories-section .carousel-control-next-icon,
+.featured-products .carousel-control-prev-icon,
+.featured-products .carousel-control-next-icon {
+    width: 3rem;
+    height: 3rem;
+    background-size: 50%;
+    background-color: var(--secondary-color); /* Deep Navy */
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.categories-section .carousel-control-prev:hover .carousel-control-prev-icon,
+.categories-section .carousel-control-next:hover .carousel-control-next-icon,
+.featured-products .carousel-control-prev:hover .carousel-control-prev-icon,
+.featured-products .carousel-control-next:hover .carousel-control-next-icon {
+    background-color: var(--primary-color); /* Gold */
+    transform: scale(1.1);
+}
+
+/* Position controls outside the content on large screens */
+.categories-section .carousel-control-prev,
+.featured-products .carousel-control-prev {
+    left: -60px;
+}
+.categories-section .carousel-control-next,
+.featured-products .carousel-control-next {
+    right: -60px;
+}
+
+/* On smaller screens, keep them inside */
+@media (max-width: 1200px) {
+    .categories-section .carousel-control-prev,
+    .featured-products .carousel-control-prev {
+        left: -10px;
+    }
+    .categories-section .carousel-control-next,
+    .featured-products .carousel-control-next {
+        right: -10px;
+    }
+}
