@@ -2,9 +2,9 @@
 /* Brand Colors - Floral Wonderland Palette */
 /* Primary: Golden Yellow | Secondary: Deep Navy */
 :root {
-    --primary-color: #FFD700;
-    --primary-dark: #D4AF37;
-    --primary-light: #FFE55C;
+    --primary-color: #ffd700;
+    --primary-dark: #d4af37;
+    --primary-light: #ffe55c;
     --secondary-color: #001f3f;
     --secondary-dark: #001226;
     --secondary-light: #003366;
@@ -12,9 +12,9 @@
     --text-dark: #001f3f;
     --text-light: #334e68;
     --text-muted: #627d98;
-    --bg-cream: #FDFBF7;
-    --bg-light: #F7F4EF;
-    --bg-peach: #FFF9F0;
+    --bg-cream: #fdfbf7;
+    --bg-light: #f7f4ef;
+    --bg-peach: #fff9f0;
     --white: #ffffff;
     --shadow-sm: 0 4px 12px rgba(0, 31, 63, 0.05);
     --shadow-md: 0 8px 24px rgba(0, 31, 63, 0.08);
@@ -2775,199 +2775,276 @@ h6,
     transform: scale(1.05);
 }
 
-/* ===== Z-AXIS HERO SECTION ===== */
-.z-hero-section {
+/* ===== BLOOM PARALLAX HERO SECTION ===== */
+.bloom-hero-section {
     position: relative;
     background-color: var(--bg-cream);
-    overflow: visible; /* CRITICAL for overlap */
-    padding-top: 80px;
-    margin-bottom: 0;
     min-height: 100vh;
     display: flex;
-    align-items: flex-start; /* Align top so we can control flow */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 80px; /* Nav height */
 }
 
-/* Layer 1: Massive Background Title */
-.z-hero-bg-title {
-    position: absolute;
-    top: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: clamp(6rem, 20vw, 18rem); /* Responsive huge text */
-    font-weight: 800;
-    color: var(--secondary-color);
-    opacity: 0.08; /* Subtle watermark effect */
-    z-index: -1;
-    white-space: nowrap;
-    pointer-events: none;
-    line-height: 0.8;
-    mix-blend-mode: multiply; /* Blends nicely with cream bg */
-}
-
-/* Layer 2: Asset Wrapper */
-.z-hero-asset-wrapper {
+.bloom-container {
     position: relative;
-    z-index: 2; /* Middle layer */
+    width: 100%;
+    max-width: 1400px;
+    height: 80vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding-top: 40px;
+    align-items: center;
 }
 
-.z-hero-bouquet {
-    max-height: 85vh; /* Tall image */
+/* Layer 1: Background Parallax Text */
+.parallax-text-wrapper {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Base position, modified by JS */
+    text-align: center;
+    z-index: 1;
+    width: 100%;
+}
+
+.bloom-subtitle {
+    display: block;
+    font-family: "Dancing Script", cursive;
+    font-size: 3rem;
+    color: var(--primary-dark);
+    margin-bottom: -20px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    position: relative;
+    z-index: 2;
+}
+
+.bloom-text-behind {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(6rem, 15vw, 12rem);
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 0.9;
+    margin: 0;
+    opacity: 0; /* JS Fade in? Or CSS animation */
+    animation: fadeInUp 1s ease 0.8s forwards;
+    letter-spacing: -2px;
+}
+
+/* Layer 2: Main Flower Asset */
+.bloom-flower-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    pointer-events: none; /* Allow clicks to pass through transparent parts if needed */
+}
+
+.bloom-flower-img {
+    max-height: 85vh;
     width: auto;
     object-fit: contain;
-    margin-bottom: -150px; /* The Magic Negative Margin */
-    filter: drop-shadow(0 20px 50px rgba(0, 31, 63, 0.2));
-    animation: floating 6s ease-in-out infinite;
+    transform: scale(0.8) translateY(50px);
+    opacity: 0;
+    transition: all 1.8s cubic-bezier(0.22, 1, 0.36, 1); /* "Spring" ease */
+    filter: drop-shadow(0 30px 60px rgba(0, 31, 63, 0.25));
+    will-change: transform, opacity;
 }
 
-@keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+/* The "Bloom" State triggered by JS */
+.bloom-flower-img.is-blooming {
+    transform: scale(1) translateY(0);
+    opacity: 1;
 }
 
-/* Layer 3: Connector SVG */
-.z-hero-connector {
+/* Layer 3: CTA Button (Centered on Flower) */
+.bloom-center-cta {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1; /* Behind image but front of text */
-    pointer-events: none;
-    opacity: 0.6;
+    top: 55%; /* Visual center of bouquet roughly */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: auto;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards; /* Delayed appearance */
 }
 
-/* Layer 4: Floating Cards */
-.z-floating-cards-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 3; /* Top layer */
-    pointer-events: none; /* Let clicks pass through unless on card */
-}
-
-.z-floating-card {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.9);
+.bloom-btn-main {
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
-    padding: 15px 25px;
-    border-radius: 50px; /* Pill shape */
+    color: var(--secondary-color);
+    padding: 18px 45px;
+    border-radius: 100px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    text-decoration: none;
+    display: inline-flex;
+    white-space: nowrap;
+}
+
+.bloom-btn-main:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 31, 63, 0.2);
+}
+
+/* Layer 4: Side Info Panels */
+.bloom-side-info {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.pos-left {
+    left: 5%;
+    text-align: left;
+}
+.pos-right {
+    right: 5%;
+    text-align: right;
+}
+
+.info-item {
     display: flex;
     align-items: center;
     gap: 15px;
-    box-shadow: 0 10px 30px rgba(0, 31, 63, 0.1);
-    pointer-events: auto;
-    transition: var(--transition);
-    max-width: 220px;
-    border: 1px solid rgba(255, 215, 0, 0.2); /* Subtle Gold Border */
+    opacity: 0;
+    animation: fadeIn 1s ease 2.2s forwards;
 }
 
-.z-floating-card:hover {
-    transform: translateY(-5px) scale(1.05);
-    background: var(--white);
-    box-shadow: 0 15px 40px rgba(0, 31, 63, 0.15);
-    border-color: var(--primary-color);
+.pos-right .info-item {
+    flex-direction: row-reverse;
 }
 
-.z-card-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--primary-color);
-    color: var(--secondary-color);
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
+    background: rgba(255, 215, 0, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
 }
 
-.z-card-text h5 {
-    font-size: 0.9rem;
+.info-item h6 {
     margin: 0;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
 }
 
-.z-card-text span {
-    font-size: 0.75rem;
+.info-item p {
+    margin: 0;
+    font-size: 0.85rem;
     color: var(--text-light);
-    font-weight: 500;
 }
 
-/* Positioning the Cards */
-.pos-top-left {
-    top: 20%;
-    left: 10%;
+/* Layer 5: Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    animation: floatUp 2s infinite;
 }
 
-.pos-bottom-left {
-    bottom: 30%;
-    left: 15%;
+@keyframes floatUp {
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, -10px);
+    }
 }
 
-.pos-top-right {
-    top: 25%;
-    right: 12%;
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.pos-bottom-right {
-    bottom: 35%;
-    right: 15%;
-}
-
-/* Mobile Responsiveness for Z-Hero */
+/* Mobile Responsiveness */
 @media (max-width: 991px) {
-    .z-hero-section {
-        min-height: auto;
+    .bloom-hero-section {
+        height: auto;
+        min-height: 100vh;
         padding-bottom: 50px;
+        align-items: flex-start;
+    }
+
+    .bloom-container {
         flex-direction: column;
-    }
-
-    .z-hero-bg-title {
-        font-size: 15vw;
-        top: 5%;
-        opacity: 0.05;
-    }
-
-    .z-hero-asset-wrapper {
-        width: 100%;
         height: auto;
-        margin-top: 40px;
+        padding-top: 100px;
     }
 
-    .z-hero-bouquet {
-        max-height: 50vh;
-        margin-bottom: -50px; /* Reduced overlap on mobile */
-    }
-
-    .z-hero-connector {
-        display: none; /* Hide complex lines on mobile */
-    }
-
-    /* Stack cards on mobile */
-    .z-floating-cards-container {
+    .parallax-text-wrapper {
         position: relative;
-        height: auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-        padding: 20px;
-        margin-top: 20px;
+        top: 0;
+        left: 0;
+        transform: none !important; /* Disable JS parallax roughly */
+        margin-bottom: -50px;
+        z-index: 10;
     }
 
-    .z-floating-card {
-        position: static; /* Reset absolute positioning */
+    .bloom-subtitle {
+        font-size: 2rem;
+    }
+
+    .bloom-text-behind {
+        font-size: 4rem;
+    }
+
+    .bloom-flower-wrapper {
+        order: 2;
+        margin: 20px 0;
+    }
+
+    .bloom-flower-img {
+        max-height: 50vh;
+        transform: scale(0.9) !important;
+        opacity: 1 !important; /* Force visible */
+    }
+
+    .bloom-center-cta {
+        top: 85%; /* Move below flower */
         width: 100%;
-        max-width: none;
-        justify-content: flex-start;
-        padding: 12px 15px;
+        text-align: center;
+    }
+
+    .bloom-side-info {
+        display: none; /* Simplify for mobile */
     }
 }
 
@@ -2987,7 +3064,7 @@ h6,
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
     background: var(--white);
-    border: 1px solid rgba(0,0,0,0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .arch-card:hover {
@@ -3080,7 +3157,8 @@ h6,
         padding-top: 80px; /* Reset padding since overlap is gone */
     }
 
-    .cat-tall, .cat-short {
+    .cat-tall,
+    .cat-short {
         height: 350px; /* Uniform height on mobile */
     }
 
@@ -3124,7 +3202,7 @@ h6,
     letter-spacing: 2px;
     z-index: 20;
     border-radius: 20px 20px 0 0; /* Arch top relative to rotation */
-    box-shadow: -5px 5px 15px rgba(0,0,0,0.1);
+    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Ensure spacing on mobile */
@@ -3138,7 +3216,7 @@ h6,
 /* ===== SHOP PAGE STYLES ===== */
 .shop-header {
     background: linear-gradient(135deg, #fffcf5 0%, #fff4e0 100%);
-    border-bottom: 1px solid rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .shop-sidebar {
@@ -3146,7 +3224,7 @@ h6,
     padding: 30px;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow-sm);
-    border: 1px solid rgba(0,0,0,0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .filter-title {
