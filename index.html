@@ -17,7 +17,7 @@
             rel="stylesheet" />
         <!-- Google Fonts -->
         <link
-            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600&display=swap"
             rel="stylesheet" />
         <link rel="stylesheet" href="styles.css" />
     </head>
@@ -307,274 +307,144 @@
             </div>
         </nav>
 
-        <!-- Hero Slider -->
-        <section
-            id="heroCarousel"
-            class="carousel slide hero-section"
-            data-bs-ride="carousel">
-            <div class="carousel-indicators">
-                <button
-                    type="button"
-                    data-bs-target="#heroCarousel"
-                    data-bs-slide-to="0"
-                    class="active"></button>
-                <button
-                    type="button"
-                    data-bs-target="#heroCarousel"
-                    data-bs-slide-to="1"></button>
-                <button
-                    type="button"
-                    data-bs-target="#heroCarousel"
-                    data-bs-slide-to="2"></button>
-            </div>
-            <div class="carousel-inner">
-                <!-- Slide 1: Your Floral Wonderland -->
-                <div class="carousel-item active">
-                    <div class="hero-slide hero-overlap-layout">
-                        <div class="hero-background-pill"></div>
-                        <div class="container">
-                            <div class="hero-overlap-wrapper">
-                                <!-- Top small title -->
-                                <div class="hero-top-title">
-                                    <span class="hero-brand-small">Flower Link</span>
-                                    <h2 class="hero-subtitle">Your Floral</h2>
-                                </div>
+        <!-- Z-Axis Hero Section -->
+        <section class="z-hero-section">
+            <div class="container position-relative">
+                <!-- Background Layer - Massive Title -->
+                <h1 class="z-hero-bg-title">Wonderland</h1>
 
-                                <!-- Huge overlapping title -->
-                                <h1 class="hero-main-title">Wonderland</h1>
-
-                                <!-- Side decorative text -->
-                                <div class="hero-side-text hero-side-left">
-                                    <p>
-                                        Discover Flower Link, where the artistry of
-                                        flowers blends with your emotions.
-                                    </p>
-                                </div>
-
-                                <div class="hero-side-text hero-side-right">
-                                    <p>
-                                        Our exquisite bouquets create moments of beauty
-                                        and joy for every occasion.
-                                    </p>
-                                </div>
-
-                                <!-- Flower image overlapping with text -->
-                                <div class="hero-flower-overlap">
-                                    <img
-                                        src="images/hero_theme_1.png"
-                                        alt="Beautiful Yellow and Blue Bouquet" />
-                                    <a href="#" class="btn btn-hero btn-pill-floating"
-                                        >Shop Now <i class="bi bi-arrow-right"></i
-                                    ></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Middle Layer - The Asset -->
+                <div class="z-hero-asset-wrapper">
+                    <img
+                        src="images/hero_theme_1.png"
+                        alt="Floral Wonderland Bouquet"
+                        class="z-hero-bouquet" />
+                    <!-- SVG Path Connecting Cards to Stems -->
+                    <svg class="z-hero-connector" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M200 400 Q 400 600 580 650" stroke="#FFD700" stroke-width="2" stroke-dasharray="10 10" class="connector-path-left"/>
+                        <path d="M1000 400 Q 800 600 620 650" stroke="#FFD700" stroke-width="2" stroke-dasharray="10 10" class="connector-path-right"/>
+                    </svg>
                 </div>
 
-                <!-- Slide 2: For Every Occasion -->
-                <div class="carousel-item">
-                    <div class="hero-slide hero-overlap-layout">
-                        <div class="hero-background-pill"></div>
-                        <div class="container">
-                            <div class="hero-overlap-wrapper">
-                                <div class="hero-top-title">
-                                    <span class="hero-brand-small">Flower Link</span>
-                                    <h2 class="hero-subtitle">For Every</h2>
-                                </div>
-
-                                <h1 class="hero-main-title">Occasion</h1>
-
-                                <div class="hero-side-text hero-side-left">
-                                    <p>
-                                        From birthdays to weddings, we craft the perfect
-                                        floral arrangements.
-                                    </p>
-                                </div>
-
-                                <div class="hero-side-text hero-side-right">
-                                    <p>
-                                        Premium flower arrangements designed with love and
-                                        delivered with care.
-                                    </p>
-                                </div>
-
-                                <div class="hero-flower-overlap">
-                                    <img
-                                        src="images/hero_theme_2.png"
-                                        alt="Yellow Roses and Blue Hydrangeas" />
-                                    <a href="#" class="btn btn-hero btn-pill-floating"
-                                        >Explore <i class="bi bi-arrow-right"></i
-                                    ></a>
-                                </div>
-                            </div>
+                <!-- Foreground Layer - Floating Anchor Cards -->
+                <div class="z-floating-cards-container">
+                    <!-- Card 1: Freshness (Top Left) -->
+                    <div class="z-floating-card pos-top-left">
+                        <div class="z-card-icon"><i class="bi bi-flower2"></i></div>
+                        <div class="z-card-text">
+                            <h5>Freshness</h5>
+                            <span>Picked Daily</span>
                         </div>
                     </div>
-                </div>
 
-                <!-- Slide 3: Your Link For Special Moments -->
-                <div class="carousel-item">
-                    <div class="hero-slide hero-overlap-layout">
-                        <div class="hero-background-pill"></div>
-                        <div class="container">
-                            <div class="hero-overlap-wrapper">
-                                <div class="hero-top-title">
-                                    <span class="hero-brand-small">Flower Link</span>
-                                    <h2 class="hero-subtitle">Your Link For</h2>
-                                </div>
-
-                                <h1 class="hero-main-title">Special Moments</h1>
-
-                                <div class="hero-side-text hero-side-left">
-                                    <p>
-                                        Every bouquet tells a story, every petal carries
-                                        an emotion.
-                                    </p>
-                                </div>
-
-                                <div class="hero-side-text hero-side-right">
-                                    <p>
-                                        Bring sunshine and warmth into someone's life with
-                                        our vibrant collection.
-                                    </p>
-                                </div>
-
-                                <div class="hero-flower-overlap">
-                                    <img
-                                        src="images/hero_theme_3.png"
-                                        alt="Wildflower Bouquet" />
-                                    <a href="#" class="btn btn-hero btn-pill-floating"
-                                        >Order Now <i class="bi bi-arrow-right"></i
-                                    ></a>
-                                </div>
-                            </div>
+                    <!-- Card 2: Delivery (Bottom Left) -->
+                    <div class="z-floating-card pos-bottom-left">
+                        <div class="z-card-icon"><i class="bi bi-truck"></i></div>
+                        <div class="z-card-text">
+                            <h5>Delivery</h5>
+                            <span>Same Day</span>
                         </div>
                     </div>
-                </div>
-            </div>
-            <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#heroCarousel"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon"></span>
-            </button>
-            <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#heroCarousel"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon"></span>
-            </button>
-        </section>
 
-        <!-- Features Section -->
-        <section class="features-section">
-            <div class="container">
-                <div class="row g-4">
-                    <div class="col-md-3">
-                        <div class="feature-card">
-                            <div class="feature-icon"><i class="bi bi-flower2"></i></div>
-                            <h5>Freshness Guaranteed</h5>
-                            <p>
-                                Our flowers are handpicked daily to ensure the highest
-                                quality and ultimate freshness.
-                            </p>
+                    <!-- Card 3: Artistic (Top Right) -->
+                    <div class="z-floating-card pos-top-right">
+                        <div class="z-card-icon"><i class="bi bi-palette"></i></div>
+                        <div class="z-card-text">
+                            <h5>Artistry</h5>
+                            <span>Unique Designs</span>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="feature-card">
-                            <div class="feature-icon"><i class="bi bi-truck"></i></div>
-                            <h5>Same Day Delivery</h5>
-                            <p>
-                                Order before 2 PM and receive your beautiful blooms the
-                                same day.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="feature-card">
-                            <div class="feature-icon"><i class="bi bi-palette"></i></div>
-                            <h5>Artistic Arrangements</h5>
-                            <p>
-                                We create unique, stunning artsy bouquets that make every
-                                day an occasion special.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="feature-card">
-                            <div class="feature-icon"><i class="bi bi-heart"></i></div>
-                            <h5>Customer Delight</h5>
-                            <p>
-                                Your ultimate satisfaction is our top priority, and we go
-                                the extra mile to make you smile.
-                            </p>
+
+                    <!-- Card 4: Support (Bottom Right) -->
+                    <div class="z-floating-card pos-bottom-right">
+                        <div class="z-card-icon"><i class="bi bi-heart"></i></div>
+                        <div class="z-card-text">
+                            <h5>Care</h5>
+                            <span>With Love</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Shop By Categories -->
-        <section class="categories-section">
+        <!-- Discover Section (Seamless Bridge) -->
+        <section class="discover-section">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Shop By <span>Categories</span></h2>
-                    <p class="section-subtitle">
-                        Choose the perfect flowers for every occasion
-                    </p>
+                 <div class="section-header d-flex justify-content-start ps-lg-5 mb-5">
+                    <div class="ms-lg-5"> <!-- Offset for overlap -->
+                        <h2 class="section-title">Discover <span>Collections</span></h2>
+                        <p class="section-subtitle">
+                            Curated floral experiences for modern living
+                        </p>
+                    </div>
                 </div>
-                <div class="row g-4">
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="category-card">
+
+                <!-- Bento & Arch Grid -->
+                <div class="row g-4 align-items-center">
+                    <!-- Item 1: Tall Arch -->
+                    <div class="col-lg-3 col-md-6 mt-lg-0">
+                        <a href="shop.html?category=birthday" class="category-card arch-card cat-tall">
                             <div class="category-image">
                                 <img
                                     src="images/category_birthday_1768235120912.png"
                                     alt="Birthday Flowers" />
                             </div>
                             <div class="category-overlay">
-                                <h4>Birthday</h4>
-                                <span>25+ Products</span>
+                                <div class="cat-content">
+                                    <h4>Birthday</h4>
+                                    <span class="explore-link">Explore <i class="bi bi-arrow-right"></i></span>
+                                </div>
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="category-card">
+
+                    <!-- Item 2: Short Arch -->
+                    <div class="col-lg-3 col-md-6 mt-lg-5"> <!-- Staggered top margin -->
+                        <a href="shop.html?category=wedding" class="category-card arch-card cat-short">
                             <div class="category-image">
                                 <img
                                     src="images/category_wedding_1768235135743.png"
                                     alt="Wedding Flowers" />
                             </div>
                             <div class="category-overlay">
-                                <h4>Wedding</h4>
-                                <span>40+ Products</span>
+                                <div class="cat-content">
+                                    <h4>Wedding</h4>
+                                    <span class="explore-link">Explore <i class="bi bi-arrow-right"></i></span>
+                                </div>
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="category-card">
+
+                    <!-- Item 3: Tall Arch -->
+                    <div class="col-lg-3 col-md-6 mt-lg-0">
+                        <a href="shop.html?category=love" class="category-card arch-card cat-tall">
                             <div class="category-image">
                                 <img
                                     src="images/category_anniversary_1768235160570.png"
                                     alt="Anniversary Flowers" />
                             </div>
                             <div class="category-overlay">
-                                <h4>Anniversary</h4>
-                                <span>30+ Products</span>
+                                <div class="cat-content">
+                                    <h4>Anniversary</h4>
+                                    <span class="explore-link">Explore <i class="bi bi-arrow-right"></i></span>
+                                </div>
                             </div>
                         </a>
                     </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="category-card">
+
+                    <!-- Item 4: Short Arch -->
+                    <div class="col-lg-3 col-md-6 mt-lg-5">
+                        <a href="shop.html?category=sympathy" class="category-card arch-card cat-short">
                             <div class="category-image">
                                 <img
                                     src="images/category_sympathy_1768235177471.png"
                                     alt="Sympathy Flowers" />
                             </div>
                             <div class="category-overlay">
-                                <h4>Sympathy</h4>
-                                <span>15+ Products</span>
+                                <div class="cat-content">
+                                    <h4>Sympathy</h4>
+                                    <span class="explore-link">Explore <i class="bi bi-arrow-right"></i></span>
+                                </div>
                             </div>
                         </a>
                     </div>
@@ -582,22 +452,25 @@
             </div>
         </section>
 
-        <!-- Featured Products -->
+        <!-- Featured Products (Editorial Layout) -->
         <section class="products-section featured-products">
             <div class="container">
-                <div
-                    class="section-header d-flex justify-content-between align-items-center">
+                <div class="section-header d-flex justify-content-between align-items-center">
                     <div>
-                        <h2 class="section-title">Featured <span>Products</span></h2>
-                        <p class="section-subtitle">Discover our finest selection</p>
+                        <h2 class="section-title">Editorial <span>Picks</span></h2>
+                        <p class="section-subtitle">Curated by our expert florists</p>
                     </div>
-                    <a href="#" class="btn btn-outline-primary"
-                        >See All Collections <i class="bi bi-arrow-right"></i
+                    <a href="shop.html?view=featured" class="btn btn-outline-primary magnetic-btn"
+                        >View All <i class="bi bi-arrow-right"></i
                     ></a>
                 </div>
+
+                <!-- Asymmetrical Grid -->
                 <div class="row g-4">
-                    <div class="col-lg-3 col-md-6">
-                        <div class="product-card">
+                    <!-- Large Featured Product (Spans 2 cols) -->
+                    <div class="col-lg-6">
+                        <div class="product-card large-feature">
+                            <div class="vertical-text-label">Editor's Choice</div>
                             <div class="product-badge">Best Seller</div>
                             <div class="product-image">
                                 <a href="product-detail.html">
@@ -611,29 +484,29 @@
                                         alt="Enchanted Rose Bouquet Hover" />
                                 </a>
                                 <div class="product-actions">
-                                    <button class="action-btn">
+                                    <button class="action-btn magnetic-btn">
                                         <i class="bi bi-heart"></i>
                                     </button>
-                                    <button class="action-btn">
+                                    <button class="action-btn magnetic-btn">
                                         <i class="bi bi-cart-plus"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="product-info">
-                                <span class="product-category">Bouquets</span>
+                                <span class="product-category">Signature Collection</span>
                                 <h5 class="product-name">
-                                    <a
-                                        href="product-detail.html"
-                                        class="text-decoration-none text-dark"
-                                        >Enchanted Rose Bouquet</a
-                                    >
+                                    <a href="product-detail.html" class="text-decoration-none text-dark">
+                                        Enchanted Rose Royal Edition
+                                    </a>
                                 </h5>
                                 <p class="product-price">BD 79.99</p>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Standard Product 1 -->
                     <div class="col-lg-3 col-md-6">
-                        <div class="product-card">
+                        <div class="product-card h-100">
                             <div class="product-badge new">New</div>
                             <div class="product-image">
                                 <a href="product-detail.html">
@@ -647,64 +520,21 @@
                                         alt="Valentine Red Roses Hover" />
                                 </a>
                                 <div class="product-actions">
-                                    <button class="action-btn">
-                                        <i class="bi bi-heart"></i>
-                                    </button>
-                                    <button class="action-btn">
-                                        <i class="bi bi-cart-plus"></i>
-                                    </button>
+                                    <button class="action-btn magnetic-btn"><i class="bi bi-heart"></i></button>
+                                    <button class="action-btn magnetic-btn"><i class="bi bi-cart-plus"></i></button>
                                 </div>
                             </div>
                             <div class="product-info">
                                 <span class="product-category">Roses</span>
-                                <h5 class="product-name">
-                                    <a
-                                        href="product-detail.html"
-                                        class="text-decoration-none text-dark"
-                                        >Valentine Red Roses</a
-                                    >
-                                </h5>
+                                <h5 class="product-name">Valentine Red</h5>
                                 <p class="product-price">BD 89.99</p>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Standard Product 2 -->
                     <div class="col-lg-3 col-md-6">
-                        <div class="product-card">
-                            <div class="product-image">
-                                <a href="product-detail.html">
-                                    <img
-                                        src="images/product_lilies_1768235077788.png"
-                                        class="img-default"
-                                        alt="White Lily Elegance" />
-                                    <img
-                                        src="images/hero_lilies.png"
-                                        class="img-hover"
-                                        alt="White Lily Elegance Hover" />
-                                </a>
-                                <div class="product-actions">
-                                    <button class="action-btn">
-                                        <i class="bi bi-heart"></i>
-                                    </button>
-                                    <button class="action-btn">
-                                        <i class="bi bi-cart-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="product-info">
-                                <span class="product-category">Lilies</span>
-                                <h5 class="product-name">
-                                    <a
-                                        href="product-detail.html"
-                                        class="text-decoration-none text-dark"
-                                        >White Lily Elegance</a
-                                    >
-                                </h5>
-                                <p class="product-price">BD 59.99</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <div class="product-card">
+                        <div class="product-card h-100">
                             <div class="product-badge sale">-20%</div>
                             <div class="product-image">
                                 <a href="product-detail.html">
@@ -718,26 +548,14 @@
                                         alt="Spring Tulip Mix Hover" />
                                 </a>
                                 <div class="product-actions">
-                                    <button class="action-btn">
-                                        <i class="bi bi-heart"></i>
-                                    </button>
-                                    <button class="action-btn">
-                                        <i class="bi bi-cart-plus"></i>
-                                    </button>
+                                    <button class="action-btn magnetic-btn"><i class="bi bi-heart"></i></button>
+                                    <button class="action-btn magnetic-btn"><i class="bi bi-cart-plus"></i></button>
                                 </div>
                             </div>
                             <div class="product-info">
                                 <span class="product-category">Tulips</span>
-                                <h5 class="product-name">
-                                    <a
-                                        href="product-detail.html"
-                                        class="text-decoration-none text-dark"
-                                        >Spring Tulip Mix</a
-                                    >
-                                </h5>
-                                <p class="product-price">
-                                    <span class="old-price">BD 49.99</span> BD 39.99
-                                </p>
+                                <h5 class="product-name">Spring Mix</h5>
+                                <p class="product-price"><span class="old-price">BD 49.99</span> BD 39.99</p>
                             </div>
                         </div>
                     </div>
@@ -760,7 +578,7 @@
                                 arrangements. Each bouquet is crafted with love to bring
                                 smiles and joy.
                             </p>
-                            <a href="#" class="btn btn-primary"
+                            <a href="shop.html?category=birthday" class="btn btn-primary"
                                 >Shop Birthday Flowers <i class="bi bi-arrow-right"></i
                             ></a>
                         </div>
@@ -874,7 +692,7 @@
                                 collections. From bridal bouquets to venue decorations, we
                                 make your dream wedding come true.
                             </p>
-                            <a href="#" class="btn btn-primary"
+                            <a href="shop.html?category=wedding" class="btn btn-primary"
                                 >Shop Wedding Flowers <i class="bi bi-arrow-right"></i
                             ></a>
                         </div>
@@ -898,7 +716,7 @@
                                 arrangements that express your deepest emotions and
                                 lasting love.
                             </p>
-                            <a href="#" class="btn btn-primary"
+                            <a href="shop.html?category=love" class="btn btn-primary"
                                 >Shop Anniversary <i class="bi bi-arrow-right"></i
                             ></a>
                         </div>
@@ -1012,7 +830,7 @@
                                 thoughtfully designed sympathy arrangements that convey
                                 your heartfelt sentiments.
                             </p>
-                            <a href="#" class="btn btn-primary"
+                            <a href="shop.html?category=sympathy" class="btn btn-primary"
                                 >Shop Sympathy <i class="bi bi-arrow-right"></i
                             ></a>
                         </div>
@@ -1165,7 +983,7 @@
                     </div>
                 </div>
                 <div class="text-center mt-5">
-                    <a href="#" class="btn btn-outline-primary btn-lg"
+                    <a href="shop.html" class="btn btn-outline-primary btn-lg"
                         >View All Products <i class="bi bi-arrow-right"></i
                     ></a>
                 </div>
@@ -1292,9 +1110,9 @@
                     <div class="col-lg-2 col-md-4">
                         <h5>Quick Links</h5>
                         <ul class="footer-links">
-                            <li><a href="#">Home</a></li>
-                            <li><a href="#">Shop</a></li>
-                            <li><a href="#">Occasions</a></li>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="shop.html">Occasions</a></li>
                             <li><a href="#">About Us</a></li>
                             <li><a href="#">Blog</a></li>
                         </ul>
@@ -1392,11 +1210,11 @@
                         <div class="search-suggestions mt-4">
                             <h6 class="suggestions-label">Popular Searches</h6>
                             <div class="suggestion-tags">
-                                <a href="#" class="suggestion-pill">Roses</a>
-                                <a href="#" class="suggestion-pill">Birthday</a>
-                                <a href="#" class="suggestion-pill">Wedding</a>
-                                <a href="#" class="suggestion-pill">Sunflowers</a>
-                                <a href="#" class="suggestion-pill">Anniversary</a>
+                                <a href="shop.html?search=roses" class="suggestion-pill">Roses</a>
+                                <a href="shop.html?category=birthday" class="suggestion-pill">Birthday</a>
+                                <a href="shop.html?category=wedding" class="suggestion-pill">Wedding</a>
+                                <a href="shop.html?search=sunflower" class="suggestion-pill">Sunflowers</a>
+                                <a href="shop.html?category=love" class="suggestion-pill">Anniversary</a>
                             </div>
                         </div>
                     </div>
@@ -1409,6 +1227,9 @@
 
         <!-- Bootstrap 5 JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- GSAP -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
         <script src="script.js"></script>
     </body>
 </html>
